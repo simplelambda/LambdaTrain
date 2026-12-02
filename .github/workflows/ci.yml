@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lightweight-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install lightweight core only (no torch/sklearn/scipy)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest
+      - name: Verify lazy imports, config, schemas, and skills without heavy backends
+        run: |
+          pytest -v tests/test_core_config_registry.py tests/test_structured_data_and_bindings.py tests/test_skills_and_schemas.py
+
+  classical-no-torch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install classical + evaluation without PyTorch
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[classical,evaluation]" pytest
+      - name: Run classical CV example without PyTorch
+        run: |
+          python examples/classical_cv_without_torch.py
+
+  neural-and-lightning:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install neural, lightning, classical, evaluation, metrics, dev
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[neural,lightning,classical,evaluation,metrics,dev]"
+      - name: Run full pytest suite
+        run: pytest -v -m "not interop"
+      - name: Run public examples
+        run: |
+          python examples/basic_supervised.py
+          python examples/multi_domain_scientific.py
+          python examples/classical_cv_without_torch.py
+
+  lint-type-schema-and-wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dev tools and verify lint, types, schema drift, and clean wheel
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[neural,lightning,classical,evaluation,dev]"
+          ruff check --ignore E501 src tests examples tools
+          mypy -p lambdatrain
+          PYTHONPATH=src python tools/generate_builtin_schemas.py --check
+          python -m build --wheel --sdist
+          pip install --force-reinstall --no-deps dist/*.whl
+          python -c "import sys, lambdatrain as lt; assert 'torch' not in sys.modules; assert len(lt.default_catalog().list()) == 93"
+
+  lambdamodels-interop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: LambdaTrain
+      - uses: actions/checkout@v4
+        with:
+          repository: SimpleLambda/LambdaModels
+          ref: c29d7bb
+          path: LambdaModels
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run LambdaModels native interoperability tests (pinned rev c29d7bb)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "./LambdaTrain[neural,classical,evaluation,dev]"
+          PYTHONPATH="LambdaTrain/src:LambdaModels/src" pytest -v LambdaTrain/tests/test_lambdamodels_interop.py
+
+  lambdaforge-migration-regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run LambdaForge migration regression tests (local reference-free suite)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[neural,classical,evaluation,dev]"
+          pytest -v tests/test_review_regressions.py tests/test_release_readiness_conformance.py tests/test_identity_and_recovery_regressions.py tests/test_complex_scientific_scenario.py

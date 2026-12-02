@@ -1,0 +1,3985 @@
+{
+  "count": 93,
+  "schema_bundle_version": "lambdatrain-schemas-v1",
+  "schemas": {
+    "aggregator.grouped_metric": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregation": {
+          "anyOf": [
+            {
+              "enum": [
+                "pooled",
+                "per_sample",
+                "per_group",
+                "macro_group",
+                "weighted_group",
+                "worst_group",
+                "per_class",
+                "macro",
+                "micro",
+                "weighted"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "macro_group"
+        },
+        "higher_is_better": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "metric_factory": {},
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "metric_factory"
+      ],
+      "type": "object"
+    },
+    "backend.classical": {
+      "additionalProperties": true,
+      "properties": {},
+      "type": "object"
+    },
+    "backend.lightning": {
+      "additionalProperties": true,
+      "properties": {},
+      "type": "object"
+    },
+    "backend.torch": {
+      "additionalProperties": true,
+      "properties": {},
+      "type": "object"
+    },
+    "batching.collate_domains": {
+      "additionalProperties": false,
+      "properties": {
+        "domains": {},
+        "id_key": {
+          "default": "sample_id",
+          "type": "string"
+        },
+        "relations": {},
+        "sample_fields": {},
+        "samples": {},
+        "use_torch": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "samples",
+        "domains"
+      ],
+      "type": "object"
+    },
+    "batching.collate_graphs": {
+      "additionalProperties": false,
+      "properties": {
+        "edge_fields": {},
+        "edge_index": {
+          "default": "edge_index",
+          "type": "string"
+        },
+        "graphs": {},
+        "node_fields": {},
+        "use_torch": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "graphs"
+      ],
+      "type": "object"
+    },
+    "batching.collate_samples": {
+      "additionalProperties": false,
+      "properties": {
+        "samples": {},
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "fields": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "axes": {
+                    "default": null,
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "collate": {
+                    "default": "stack",
+                    "type": "string"
+                  },
+                  "default": {
+                    "default": null
+                  },
+                  "domain": {
+                    "default": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "dtype": {
+                    "default": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "required": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "role": {
+                    "default": "input",
+                    "type": "string"
+                  },
+                  "shape": {
+                    "default": null,
+                    "items": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "units": {
+                    "default": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "model_inputs": {
+              "type": "object"
+            },
+            "schema_version": {
+              "default": "sample-schema-v1",
+              "type": "string"
+            }
+          },
+          "required": [
+            "fields"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "samples",
+        "schema"
+      ],
+      "type": "object"
+    },
+    "binary.accuracy": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.accuracy",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "binary.auroc": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.auroc",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "binary.average_precision": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.average_precision",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "binary.balanced_accuracy": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.balanced_accuracy",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "binary.cohen_kappa": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.cohen_kappa",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "binary.confusion_counts": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.confusion_counts",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "binary.f1": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.f1",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "binary.mcc": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.mcc",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "binary.pr_auc": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.pr_auc",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "binary.precision": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.precision",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "binary.recall": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.recall",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "binary.specificity": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.specificity",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "binary.streaming_auroc": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.streaming_auroc",
+          "type": "string"
+        },
+        "num_bins": {
+          "default": 4096,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "binary.streaming_average_precision": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "binary.streaming_average_precision",
+          "type": "string"
+        },
+        "num_bins": {
+          "default": 4096,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "calibration.brier": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "calibration.brier",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "calibration.ece": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "n_bins": {
+          "default": 10,
+          "type": "integer"
+        },
+        "name": {
+          "default": "calibration.ece",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "calibration.log_loss": {
+      "additionalProperties": false,
+      "properties": {
+        "eps": {
+          "default": 1e-15,
+          "type": "number"
+        },
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "calibration.log_loss",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "data.array_adapter": {
+      "additionalProperties": false,
+      "properties": {
+        "X": {},
+        "sample_ids": {
+          "default": null
+        },
+        "sample_weight": {
+          "default": null
+        },
+        "y": {
+          "default": null
+        }
+      },
+      "required": [
+        "X"
+      ],
+      "type": "object"
+    },
+    "loss.bce_with_logits": {
+      "additionalProperties": false,
+      "properties": {
+        "empty": {
+          "default": "error",
+          "type": "string"
+        },
+        "name": {
+          "default": "bce_with_logits",
+          "type": "string"
+        },
+        "pos_weight": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {},
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        }
+      },
+      "type": "object"
+    },
+    "loss.binary_focal": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "default": 0.25,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "empty": {
+          "default": "error",
+          "type": "string"
+        },
+        "gamma": {
+          "default": 2.0,
+          "type": "number"
+        },
+        "name": {
+          "default": "binary_focal",
+          "type": "string"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        }
+      },
+      "type": "object"
+    },
+    "loss.contrastive": {
+      "additionalProperties": false,
+      "properties": {
+        "eps": {
+          "default": 1e-06,
+          "type": "number"
+        },
+        "margin": {
+          "default": 1.0,
+          "type": "number"
+        },
+        "name": {
+          "default": "contrastive",
+          "type": "string"
+        },
+        "p": {
+          "default": 2.0,
+          "type": "number"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        }
+      },
+      "type": "object"
+    },
+    "loss.cross_entropy": {
+      "additionalProperties": false,
+      "properties": {
+        "class_weight": {
+          "anyOf": [
+            {},
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "empty": {
+          "default": "error",
+          "type": "string"
+        },
+        "ignore_index": {
+          "default": -100,
+          "type": "integer"
+        },
+        "label_smoothing": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "name": {
+          "default": "cross_entropy",
+          "type": "string"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        }
+      },
+      "type": "object"
+    },
+    "loss.dice": {
+      "additionalProperties": false,
+      "properties": {
+        "class_weight": {
+          "anyOf": [
+            {},
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "eps": {
+          "default": 1e-07,
+          "type": "number"
+        },
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "include_background": {
+          "default": true,
+          "type": "boolean"
+        },
+        "mode": {
+          "default": "binary",
+          "type": "string"
+        },
+        "name": {
+          "default": "dice",
+          "type": "string"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        },
+        "smooth": {
+          "default": 0.0,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "loss.huber": {
+      "additionalProperties": false,
+      "properties": {
+        "delta": {
+          "default": 1.0,
+          "type": "number"
+        },
+        "empty": {
+          "default": "error",
+          "type": "string"
+        },
+        "name": {
+          "default": "huber",
+          "type": "string"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        }
+      },
+      "type": "object"
+    },
+    "loss.infonce": {
+      "additionalProperties": false,
+      "properties": {
+        "learnable_temperature": {
+          "default": false,
+          "type": "boolean"
+        },
+        "min_temperature": {
+          "default": 0.0001,
+          "type": "number"
+        },
+        "name": {
+          "default": "infonce",
+          "type": "string"
+        },
+        "normalize": {
+          "default": true,
+          "type": "boolean"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        },
+        "symmetric": {
+          "default": true,
+          "type": "boolean"
+        },
+        "temperature": {
+          "default": 0.07,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "loss.mae": {
+      "additionalProperties": false,
+      "properties": {
+        "empty": {
+          "default": "error",
+          "type": "string"
+        },
+        "name": {
+          "default": "mae",
+          "type": "string"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        }
+      },
+      "type": "object"
+    },
+    "loss.mse": {
+      "additionalProperties": false,
+      "properties": {
+        "empty": {
+          "default": "error",
+          "type": "string"
+        },
+        "name": {
+          "default": "mse",
+          "type": "string"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        }
+      },
+      "type": "object"
+    },
+    "loss.multiclass_focal": {
+      "additionalProperties": false,
+      "properties": {
+        "class_weight": {
+          "anyOf": [
+            {},
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "empty": {
+          "default": "zero",
+          "type": "string"
+        },
+        "gamma": {
+          "default": 2.0,
+          "type": "number"
+        },
+        "ignore_index": {
+          "default": -100,
+          "type": "integer"
+        },
+        "name": {
+          "default": "multiclass_focal",
+          "type": "string"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        }
+      },
+      "type": "object"
+    },
+    "loss.smooth_l1": {
+      "additionalProperties": false,
+      "properties": {
+        "beta": {
+          "default": 1.0,
+          "type": "number"
+        },
+        "empty": {
+          "default": "error",
+          "type": "string"
+        },
+        "name": {
+          "default": "smooth_l1",
+          "type": "string"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        }
+      },
+      "type": "object"
+    },
+    "loss.triplet_margin": {
+      "additionalProperties": false,
+      "properties": {
+        "eps": {
+          "default": 1e-06,
+          "type": "number"
+        },
+        "margin": {
+          "default": 1.0,
+          "type": "number"
+        },
+        "name": {
+          "default": "triplet_margin",
+          "type": "string"
+        },
+        "p": {
+          "default": 2.0,
+          "type": "number"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        },
+        "swap": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "loss.tversky": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "default": 0.5,
+          "type": "number"
+        },
+        "beta": {
+          "default": 0.5,
+          "type": "number"
+        },
+        "class_weight": {
+          "anyOf": [
+            {},
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "eps": {
+          "default": 1e-07,
+          "type": "number"
+        },
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "include_background": {
+          "default": true,
+          "type": "boolean"
+        },
+        "mode": {
+          "default": "binary",
+          "type": "string"
+        },
+        "name": {
+          "default": "tversky",
+          "type": "string"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        },
+        "smooth": {
+          "default": 0.0,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "loss.vae": {
+      "additionalProperties": false,
+      "properties": {
+        "beta": {
+          "default": 1.0,
+          "type": "number"
+        },
+        "free_bits": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "name": {
+          "default": "vae",
+          "type": "string"
+        },
+        "reconstruction": {
+          "default": "mse",
+          "type": "string"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "sum",
+                "mean",
+                "weighted_mean",
+                "per_sample",
+                "per_group",
+                "mean_over_groups"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "mean"
+        }
+      },
+      "type": "object"
+    },
+    "monitoring.checkpoint_selection": {
+      "additionalProperties": false,
+      "properties": {
+        "min_delta": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "mode": {
+          "default": "min",
+          "type": "string"
+        },
+        "monitor": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "monitor"
+      ],
+      "type": "object"
+    },
+    "monitoring.early_stopping": {
+      "additionalProperties": false,
+      "properties": {
+        "min_delta": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "min_observations": {
+          "default": 1,
+          "type": "integer"
+        },
+        "mode": {
+          "default": "min",
+          "type": "string"
+        },
+        "monitor": {
+          "type": "string"
+        },
+        "non_finite_policy": {
+          "default": "error",
+          "type": "string"
+        },
+        "patience": {
+          "default": 5,
+          "type": "integer"
+        },
+        "target_threshold": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "undefined_policy": {
+          "default": "ignore",
+          "type": "string"
+        },
+        "warmup_observations": {
+          "default": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "monitor"
+      ],
+      "type": "object"
+    },
+    "multiclass.accuracy": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "multiclass.accuracy",
+          "type": "string"
+        },
+        "num_classes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num_classes"
+      ],
+      "type": "object"
+    },
+    "multiclass.auroc": {
+      "additionalProperties": false,
+      "properties": {
+        "average": {
+          "default": "macro",
+          "type": "string"
+        },
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "multiclass.auroc",
+          "type": "string"
+        },
+        "num_classes": {
+          "type": "integer"
+        },
+        "undefined_class_policy": {
+          "default": "ignore",
+          "type": "string"
+        }
+      },
+      "required": [
+        "num_classes"
+      ],
+      "type": "object"
+    },
+    "multiclass.average_precision": {
+      "additionalProperties": false,
+      "properties": {
+        "average": {
+          "default": "macro",
+          "type": "string"
+        },
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "multiclass.average_precision",
+          "type": "string"
+        },
+        "num_classes": {
+          "type": "integer"
+        },
+        "undefined_class_policy": {
+          "default": "ignore",
+          "type": "string"
+        }
+      },
+      "required": [
+        "num_classes"
+      ],
+      "type": "object"
+    },
+    "multiclass.balanced_accuracy": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "multiclass.balanced_accuracy",
+          "type": "string"
+        },
+        "num_classes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num_classes"
+      ],
+      "type": "object"
+    },
+    "multiclass.confusion_matrix": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "multiclass.confusion_matrix",
+          "type": "string"
+        },
+        "num_classes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num_classes"
+      ],
+      "type": "object"
+    },
+    "multiclass.f1": {
+      "additionalProperties": false,
+      "properties": {
+        "average": {
+          "default": "macro",
+          "type": "string"
+        },
+        "name": {
+          "default": "multiclass.f1",
+          "type": "string"
+        },
+        "num_classes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num_classes"
+      ],
+      "type": "object"
+    },
+    "multiclass.precision": {
+      "additionalProperties": false,
+      "properties": {
+        "average": {
+          "default": "macro",
+          "type": "string"
+        },
+        "name": {
+          "default": "multiclass.precision",
+          "type": "string"
+        },
+        "num_classes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num_classes"
+      ],
+      "type": "object"
+    },
+    "multiclass.recall": {
+      "additionalProperties": false,
+      "properties": {
+        "average": {
+          "default": "macro",
+          "type": "string"
+        },
+        "name": {
+          "default": "multiclass.recall",
+          "type": "string"
+        },
+        "num_classes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num_classes"
+      ],
+      "type": "object"
+    },
+    "multiclass.streaming_auroc": {
+      "additionalProperties": false,
+      "properties": {
+        "average": {
+          "default": "macro",
+          "type": "string"
+        },
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "multiclass.streaming_auroc",
+          "type": "string"
+        },
+        "num_bins": {
+          "default": 2048,
+          "type": "integer"
+        },
+        "num_classes": {
+          "type": "integer"
+        },
+        "undefined_class_policy": {
+          "default": "ignore",
+          "type": "string"
+        }
+      },
+      "required": [
+        "num_classes"
+      ],
+      "type": "object"
+    },
+    "multiclass.streaming_average_precision": {
+      "additionalProperties": false,
+      "properties": {
+        "average": {
+          "default": "macro",
+          "type": "string"
+        },
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "multiclass.streaming_average_precision",
+          "type": "string"
+        },
+        "num_bins": {
+          "default": 2048,
+          "type": "integer"
+        },
+        "num_classes": {
+          "type": "integer"
+        },
+        "undefined_class_policy": {
+          "default": "ignore",
+          "type": "string"
+        }
+      },
+      "required": [
+        "num_classes"
+      ],
+      "type": "object"
+    },
+    "multiclass.top_k_accuracy": {
+      "additionalProperties": false,
+      "properties": {
+        "k": {
+          "default": 5,
+          "type": "integer"
+        },
+        "name": {
+          "default": "multiclass.top_k_accuracy",
+          "type": "string"
+        },
+        "num_classes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num_classes"
+      ],
+      "type": "object"
+    },
+    "multilabel.average_precision": {
+      "additionalProperties": false,
+      "properties": {
+        "average": {
+          "default": "macro",
+          "type": "string"
+        },
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "multilabel.average_precision",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "multilabel.f1": {
+      "additionalProperties": false,
+      "properties": {
+        "average": {
+          "default": "macro",
+          "type": "string"
+        },
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "multilabel.f1",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "multilabel.hamming_loss": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "multilabel.hamming_loss",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "multilabel.subset_accuracy": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "multilabel.subset_accuracy",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "objective.declarative": {
+      "additionalProperties": false,
+      "properties": {
+        "default_output_key": {
+          "default": "predictions",
+          "type": "string"
+        },
+        "model_inputs": {
+          "default": null
+        },
+        "terms": {}
+      },
+      "required": [
+        "terms"
+      ],
+      "type": "object"
+    },
+    "objective.supervised": {
+      "additionalProperties": false,
+      "properties": {
+        "loss": {},
+        "loss_name": {
+          "default": "loss",
+          "type": "string"
+        },
+        "mask_key": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_inputs": {
+          "default": null
+        },
+        "prediction_key": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_key": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weight_key": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "loss"
+      ],
+      "type": "object"
+    },
+    "optimizer.adam": {
+      "additionalProperties": true,
+      "properties": {
+        "lr": {
+          "default": 0.001,
+          "type": "number"
+        },
+        "params": {},
+        "weight_decay": {
+          "default": 0.0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "params"
+      ],
+      "type": "object"
+    },
+    "optimizer.adamw": {
+      "additionalProperties": true,
+      "properties": {
+        "lr": {
+          "default": 0.001,
+          "type": "number"
+        },
+        "params": {},
+        "weight_decay": {
+          "default": 0.0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "params"
+      ],
+      "type": "object"
+    },
+    "optimizer.config": {
+      "additionalProperties": false,
+      "properties": {
+        "lr": {
+          "default": 0.001,
+          "type": "number"
+        },
+        "param_groups": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "params": {
+          "type": "object"
+        },
+        "type": {
+          "default": "adamw",
+          "type": "string"
+        },
+        "weight_decay": {
+          "default": 0.0,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "optimizer.rmsprop": {
+      "additionalProperties": true,
+      "properties": {
+        "lr": {
+          "default": 0.001,
+          "type": "number"
+        },
+        "params": {},
+        "weight_decay": {
+          "default": 0.0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "params"
+      ],
+      "type": "object"
+    },
+    "optimizer.sgd": {
+      "additionalProperties": true,
+      "properties": {
+        "lr": {
+          "default": 0.001,
+          "type": "number"
+        },
+        "params": {},
+        "weight_decay": {
+          "default": 0.0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "params"
+      ],
+      "type": "object"
+    },
+    "ranking.mrr": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "ranking.mrr",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ranking.ndcg": {
+      "additionalProperties": false,
+      "properties": {
+        "k": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "default": "ranking.ndcg",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "regression.mae": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "regression.mae",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "regression.mse": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "regression.mse",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "regression.pearson": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "regression.pearson",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "regression.r2": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "regression.r2",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "regression.rmse": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "regression.rmse",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "regression.spearman": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "regression.spearman",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sampler.deterministic": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "additionalProperties": false,
+          "default": null,
+          "properties": {
+            "num_samples": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "repeats": {
+              "default": 1,
+              "type": "integer"
+            },
+            "replacement": {
+              "default": true,
+              "type": "boolean"
+            },
+            "seed": {
+              "default": 0,
+              "type": "integer"
+            },
+            "strategy": {
+              "default": "sequential",
+              "type": "string"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "groups": {
+          "default": null
+        },
+        "labels": {
+          "default": null
+        },
+        "n_samples": {
+          "type": "integer"
+        },
+        "weights": {
+          "anyOf": [
+            {},
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "n_samples"
+      ],
+      "type": "object"
+    },
+    "sampler.dynamic_batch": {
+      "additionalProperties": false,
+      "properties": {
+        "costs": {},
+        "max_cost": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "max_samples": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "oversized_policy": {
+          "default": "error",
+          "type": "string"
+        },
+        "seed": {
+          "default": 0,
+          "type": "integer"
+        },
+        "shuffle": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "costs",
+        "max_cost"
+      ],
+      "type": "object"
+    },
+    "schedule.metric": {
+      "additionalProperties": false,
+      "properties": {
+        "every_n_epochs": {
+          "default": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "every_n_steps": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "every_n_validations": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "on_final_evaluation": {
+          "default": false,
+          "type": "boolean"
+        },
+        "on_fit_end": {
+          "default": false,
+          "type": "boolean"
+        },
+        "on_procedure_end": {
+          "default": false,
+          "type": "boolean"
+        },
+        "on_stage_end": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "scheduler.config": {
+      "additionalProperties": false,
+      "properties": {
+        "interval": {
+          "default": "epoch",
+          "type": "string"
+        },
+        "monitor": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "params": {
+          "type": "object"
+        },
+        "type": {
+          "type": "string"
+        },
+        "warmup_steps": {
+          "default": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "scheduler.cosine": {
+      "additionalProperties": true,
+      "properties": {
+        "T_max": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "context": {
+          "additionalProperties": false,
+          "default": null,
+          "properties": {
+            "interval": {
+              "default": "epoch",
+              "enum": [
+                "epoch",
+                "step",
+                "metric"
+              ]
+            },
+            "max_epochs": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "monitor": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "total_steps": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "warmup_steps": {
+              "default": 0,
+              "type": "integer"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "eta_min": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "optimizer": {}
+      },
+      "required": [
+        "optimizer"
+      ],
+      "type": "object"
+    },
+    "scheduler.exponential": {
+      "additionalProperties": true,
+      "properties": {
+        "gamma": {
+          "default": 0.95,
+          "type": "number"
+        },
+        "optimizer": {}
+      },
+      "required": [
+        "optimizer"
+      ],
+      "type": "object"
+    },
+    "scheduler.reduce_on_plateau": {
+      "additionalProperties": true,
+      "properties": {
+        "factor": {
+          "default": 0.1,
+          "type": "number"
+        },
+        "mode": {
+          "default": "min",
+          "enum": [
+            "min",
+            "max"
+          ]
+        },
+        "optimizer": {},
+        "patience": {
+          "default": 10,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "optimizer"
+      ],
+      "type": "object"
+    },
+    "scheduler.step": {
+      "additionalProperties": true,
+      "properties": {
+        "gamma": {
+          "default": 0.1,
+          "type": "number"
+        },
+        "optimizer": {},
+        "step_size": {
+          "default": 10,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "optimizer"
+      ],
+      "type": "object"
+    },
+    "scheduler.warmup_cosine": {
+      "additionalProperties": true,
+      "properties": {
+        "context": {
+          "additionalProperties": false,
+          "default": null,
+          "properties": {
+            "interval": {
+              "default": "epoch",
+              "enum": [
+                "epoch",
+                "step",
+                "metric"
+              ]
+            },
+            "max_epochs": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "monitor": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "total_steps": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "warmup_steps": {
+              "default": 0,
+              "type": "integer"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "optimizer": {},
+        "total_steps": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "warmup_steps": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "optimizer"
+      ],
+      "type": "object"
+    },
+    "segmentation.dice": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "segmentation.dice",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "segmentation.iou": {
+      "additionalProperties": false,
+      "properties": {
+        "from_logits": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "default": "segmentation.iou",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "splitter.folds": {
+      "additionalProperties": false,
+      "properties": {
+        "continuous_bins": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "groups": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "leave_one_group_out": {
+          "default": false,
+          "type": "boolean"
+        },
+        "members": {},
+        "must_link": {
+          "default": null
+        },
+        "n_splits": {
+          "default": 5,
+          "type": "integer"
+        },
+        "predefined": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "repeats": {
+          "default": 1,
+          "type": "integer"
+        },
+        "require_coverage": {
+          "default": false,
+          "type": "boolean"
+        },
+        "seed": {
+          "default": 0,
+          "type": "integer"
+        },
+        "size_slack": {
+          "default": 0.2,
+          "type": "number"
+        },
+        "strata": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "timestamps": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "members"
+      ],
+      "type": "object"
+    },
+    "splitter.holdout": {
+      "additionalProperties": false,
+      "properties": {
+        "continuous_bins": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "eval_fraction": {
+          "default": 0.2,
+          "type": "number"
+        },
+        "groups": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "members": {},
+        "must_link": {
+          "default": null
+        },
+        "seed": {
+          "default": 0,
+          "type": "integer"
+        },
+        "strata": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "timestamps": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "members"
+      ],
+      "type": "object"
+    },
+    "stage.conditional": {
+      "additionalProperties": false,
+      "properties": {
+        "commit_on_true": {
+          "default": false,
+          "type": "boolean"
+        },
+        "condition": {},
+        "else_stages": {},
+        "reject_on_false": {
+          "default": false,
+          "type": "boolean"
+        },
+        "required_inputs": {},
+        "stage_id": {
+          "type": "string"
+        },
+        "then_stages": {}
+      },
+      "required": [
+        "stage_id",
+        "condition"
+      ],
+      "type": "object"
+    },
+    "stage.evaluate": {
+      "additionalProperties": false,
+      "properties": {
+        "collate_fn": {
+          "default": null
+        },
+        "config": {
+          "additionalProperties": false,
+          "default": null,
+          "properties": {
+            "backend": {
+              "default": "torch",
+              "type": "string"
+            },
+            "batch_size": {
+              "default": 32,
+              "type": "integer"
+            },
+            "checkpointing": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "every_n_epochs": {
+                  "default": 1,
+                  "type": "integer"
+                },
+                "load_best_on_fit_end": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "mode": {
+                  "default": "min",
+                  "type": "string"
+                },
+                "monitor": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "save_best": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_latest": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_optimizer_state": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_rng_state": {
+                  "default": true,
+                  "type": "boolean"
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "compile_model": {
+              "default": false,
+              "type": "boolean"
+            },
+            "deterministic": {
+              "default": false,
+              "type": "boolean"
+            },
+            "early_stopping": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "min_delta": {
+                  "default": 0.0,
+                  "type": "number"
+                },
+                "min_observations": {
+                  "default": 1,
+                  "type": "integer"
+                },
+                "mode": {
+                  "default": "min",
+                  "type": "string"
+                },
+                "monitor": {
+                  "type": "string"
+                },
+                "non_finite_policy": {
+                  "default": "error",
+                  "type": "string"
+                },
+                "patience": {
+                  "default": 5,
+                  "type": "integer"
+                },
+                "target_threshold": {
+                  "default": null,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "undefined_policy": {
+                  "default": "ignore",
+                  "type": "string"
+                },
+                "warmup_observations": {
+                  "default": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "monitor"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "eval_batch_size": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "gradient_accumulation_steps": {
+              "default": 1,
+              "type": "integer"
+            },
+            "gradient_clip_norm": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "gradient_clip_value": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "manual_optimization": {
+              "default": false,
+              "type": "boolean"
+            },
+            "max_epochs": {
+              "default": 10,
+              "type": "integer"
+            },
+            "max_steps": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "num_workers": {
+              "default": 0,
+              "type": "integer"
+            },
+            "optimizer": {
+              "additionalProperties": false,
+              "properties": {
+                "lr": {
+                  "default": 0.001,
+                  "type": "number"
+                },
+                "param_groups": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "params": {
+                  "type": "object"
+                },
+                "type": {
+                  "default": "adamw",
+                  "type": "string"
+                },
+                "weight_decay": {
+                  "default": 0.0,
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "pin_memory": {
+              "default": false,
+              "type": "boolean"
+            },
+            "precision": {
+              "default": "32-true",
+              "type": "string"
+            },
+            "scheduler": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "interval": {
+                  "default": "epoch",
+                  "type": "string"
+                },
+                "monitor": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "params": {
+                  "type": "object"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "warmup_steps": {
+                  "default": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "seed": {
+              "default": 0,
+              "type": "integer"
+            },
+            "val_check_interval_epochs": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "data_key": {
+          "default": "val_data",
+          "type": "string"
+        },
+        "from_candidate": {
+          "default": false,
+          "type": "boolean"
+        },
+        "metrics": {},
+        "model_inputs": {
+          "default": null
+        },
+        "model_key": {
+          "default": "model",
+          "type": "string"
+        },
+        "objective": {
+          "default": null
+        },
+        "output_key": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "population": {
+          "default": "validation",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stage_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage_id"
+      ],
+      "type": "object"
+    },
+    "stage.fit": {
+      "additionalProperties": false,
+      "properties": {
+        "as_candidate": {
+          "default": false,
+          "type": "boolean"
+        },
+        "clone_model_before_fit": {
+          "default": false,
+          "type": "boolean"
+        },
+        "collate_fn": {
+          "default": null
+        },
+        "config": {
+          "additionalProperties": false,
+          "default": null,
+          "properties": {
+            "backend": {
+              "default": "torch",
+              "type": "string"
+            },
+            "batch_size": {
+              "default": 32,
+              "type": "integer"
+            },
+            "checkpointing": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "every_n_epochs": {
+                  "default": 1,
+                  "type": "integer"
+                },
+                "load_best_on_fit_end": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "mode": {
+                  "default": "min",
+                  "type": "string"
+                },
+                "monitor": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "save_best": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_latest": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_optimizer_state": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_rng_state": {
+                  "default": true,
+                  "type": "boolean"
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "compile_model": {
+              "default": false,
+              "type": "boolean"
+            },
+            "deterministic": {
+              "default": false,
+              "type": "boolean"
+            },
+            "early_stopping": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "min_delta": {
+                  "default": 0.0,
+                  "type": "number"
+                },
+                "min_observations": {
+                  "default": 1,
+                  "type": "integer"
+                },
+                "mode": {
+                  "default": "min",
+                  "type": "string"
+                },
+                "monitor": {
+                  "type": "string"
+                },
+                "non_finite_policy": {
+                  "default": "error",
+                  "type": "string"
+                },
+                "patience": {
+                  "default": 5,
+                  "type": "integer"
+                },
+                "target_threshold": {
+                  "default": null,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "undefined_policy": {
+                  "default": "ignore",
+                  "type": "string"
+                },
+                "warmup_observations": {
+                  "default": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "monitor"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "eval_batch_size": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "gradient_accumulation_steps": {
+              "default": 1,
+              "type": "integer"
+            },
+            "gradient_clip_norm": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "gradient_clip_value": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "manual_optimization": {
+              "default": false,
+              "type": "boolean"
+            },
+            "max_epochs": {
+              "default": 10,
+              "type": "integer"
+            },
+            "max_steps": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "num_workers": {
+              "default": 0,
+              "type": "integer"
+            },
+            "optimizer": {
+              "additionalProperties": false,
+              "properties": {
+                "lr": {
+                  "default": 0.001,
+                  "type": "number"
+                },
+                "param_groups": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "params": {
+                  "type": "object"
+                },
+                "type": {
+                  "default": "adamw",
+                  "type": "string"
+                },
+                "weight_decay": {
+                  "default": 0.0,
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "pin_memory": {
+              "default": false,
+              "type": "boolean"
+            },
+            "precision": {
+              "default": "32-true",
+              "type": "string"
+            },
+            "scheduler": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "interval": {
+                  "default": "epoch",
+                  "type": "string"
+                },
+                "monitor": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "params": {
+                  "type": "object"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "warmup_steps": {
+                  "default": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "seed": {
+              "default": 0,
+              "type": "integer"
+            },
+            "val_check_interval_epochs": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "frozen_modules_key": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metrics": {},
+        "model_factory": {
+          "default": null
+        },
+        "model_key": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objective": {
+          "default": null
+        },
+        "objective_key": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "output_model_key": {
+          "default": "model",
+          "type": "string"
+        },
+        "output_result_key": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "population": {
+          "default": "train",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stage_id": {
+          "type": "string"
+        },
+        "train_data_key": {
+          "default": "train_data",
+          "type": "string"
+        },
+        "val_data_key": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "stage_id"
+      ],
+      "type": "object"
+    },
+    "stage.predict": {
+      "additionalProperties": false,
+      "properties": {
+        "collate_fn": {
+          "default": null
+        },
+        "config": {
+          "additionalProperties": false,
+          "default": null,
+          "properties": {
+            "backend": {
+              "default": "torch",
+              "type": "string"
+            },
+            "batch_size": {
+              "default": 32,
+              "type": "integer"
+            },
+            "checkpointing": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "every_n_epochs": {
+                  "default": 1,
+                  "type": "integer"
+                },
+                "load_best_on_fit_end": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "mode": {
+                  "default": "min",
+                  "type": "string"
+                },
+                "monitor": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "save_best": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_latest": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_optimizer_state": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_rng_state": {
+                  "default": true,
+                  "type": "boolean"
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "compile_model": {
+              "default": false,
+              "type": "boolean"
+            },
+            "deterministic": {
+              "default": false,
+              "type": "boolean"
+            },
+            "early_stopping": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "min_delta": {
+                  "default": 0.0,
+                  "type": "number"
+                },
+                "min_observations": {
+                  "default": 1,
+                  "type": "integer"
+                },
+                "mode": {
+                  "default": "min",
+                  "type": "string"
+                },
+                "monitor": {
+                  "type": "string"
+                },
+                "non_finite_policy": {
+                  "default": "error",
+                  "type": "string"
+                },
+                "patience": {
+                  "default": 5,
+                  "type": "integer"
+                },
+                "target_threshold": {
+                  "default": null,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "undefined_policy": {
+                  "default": "ignore",
+                  "type": "string"
+                },
+                "warmup_observations": {
+                  "default": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "monitor"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "eval_batch_size": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "gradient_accumulation_steps": {
+              "default": 1,
+              "type": "integer"
+            },
+            "gradient_clip_norm": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "gradient_clip_value": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "manual_optimization": {
+              "default": false,
+              "type": "boolean"
+            },
+            "max_epochs": {
+              "default": 10,
+              "type": "integer"
+            },
+            "max_steps": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "num_workers": {
+              "default": 0,
+              "type": "integer"
+            },
+            "optimizer": {
+              "additionalProperties": false,
+              "properties": {
+                "lr": {
+                  "default": 0.001,
+                  "type": "number"
+                },
+                "param_groups": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "params": {
+                  "type": "object"
+                },
+                "type": {
+                  "default": "adamw",
+                  "type": "string"
+                },
+                "weight_decay": {
+                  "default": 0.0,
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "pin_memory": {
+              "default": false,
+              "type": "boolean"
+            },
+            "precision": {
+              "default": "32-true",
+              "type": "string"
+            },
+            "scheduler": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "interval": {
+                  "default": "epoch",
+                  "type": "string"
+                },
+                "monitor": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "params": {
+                  "type": "object"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "warmup_steps": {
+                  "default": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "seed": {
+              "default": 0,
+              "type": "integer"
+            },
+            "val_check_interval_epochs": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "data_key": {
+          "default": "train_data",
+          "type": "string"
+        },
+        "model_inputs": {
+          "default": null
+        },
+        "model_key": {
+          "default": "model",
+          "type": "string"
+        },
+        "output_key": {
+          "default": "predictions",
+          "type": "string"
+        },
+        "population": {
+          "default": "train",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stage_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage_id"
+      ],
+      "type": "object"
+    },
+    "stage.repeat": {
+      "additionalProperties": false,
+      "properties": {
+        "max_iterations": {
+          "type": "integer"
+        },
+        "stage_id": {
+          "type": "string"
+        },
+        "stages": {},
+        "stop_condition": {
+          "default": null
+        }
+      },
+      "required": [
+        "stage_id",
+        "stages",
+        "max_iterations"
+      ],
+      "type": "object"
+    },
+    "stage.transfer": {
+      "additionalProperties": false,
+      "properties": {
+        "exclude": {},
+        "freeze_policy": {
+          "additionalProperties": false,
+          "default": null,
+          "properties": {
+            "freeze_batchnorm_stats": {
+              "default": true,
+              "type": "boolean"
+            },
+            "patterns": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "set_eval_mode": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "frozen_modules_output_key": {
+          "default": "frozen_modules",
+          "type": "string"
+        },
+        "include": {},
+        "output_model_key": {
+          "default": "model",
+          "type": "string"
+        },
+        "population": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "remap": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "source_model_key": {
+          "type": "string"
+        },
+        "stage_id": {
+          "type": "string"
+        },
+        "target_model_factory": {},
+        "transfer_adapter": {
+          "default": null
+        }
+      },
+      "required": [
+        "stage_id",
+        "source_model_key",
+        "target_model_factory"
+      ],
+      "type": "object"
+    },
+    "strategy.iterative_jtt": {
+      "additionalProperties": false,
+      "properties": {
+        "error_weight": {
+          "default": 5.0,
+          "type": "number"
+        },
+        "evaluate_candidate": {},
+        "identify_errors": {},
+        "initial_checkpoint_id": {
+          "type": "string"
+        },
+        "initial_score": {
+          "type": "number"
+        },
+        "max_rounds": {
+          "default": 3,
+          "type": "integer"
+        },
+        "minimum_improvement": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "mode": {
+          "default": "max",
+          "type": "string"
+        },
+        "protocol_id": {
+          "default": "default",
+          "type": "string"
+        },
+        "run_id": {
+          "default": "iterative_jtt",
+          "type": "string"
+        },
+        "start_from": {
+          "anyOf": [
+            {
+              "enum": [
+                "initial",
+                "best"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "best"
+        },
+        "store": {},
+        "train_candidate": {},
+        "training_members": {}
+      },
+      "required": [
+        "training_members",
+        "initial_checkpoint_id",
+        "initial_score",
+        "store",
+        "identify_errors",
+        "train_candidate",
+        "evaluate_candidate"
+      ],
+      "type": "object"
+    },
+    "strategy.jtt": {
+      "additionalProperties": false,
+      "properties": {
+        "continue_fit": {
+          "default": null
+        },
+        "error_weight": {
+          "default": 5.0,
+          "type": "number"
+        },
+        "fit_reweighted": {
+          "default": null
+        },
+        "fit_scan": {},
+        "identify_errors": {},
+        "reweighting_mode": {
+          "default": "objective",
+          "type": "string"
+        },
+        "start_from": {
+          "anyOf": [
+            {
+              "enum": [
+                "initial",
+                "best"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "initial"
+        },
+        "training_members": {}
+      },
+      "required": [
+        "training_members",
+        "fit_scan",
+        "identify_errors"
+      ],
+      "type": "object"
+    },
+    "strategy.pretrain_finetune": {
+      "additionalProperties": false,
+      "properties": {
+        "eval_metrics": {},
+        "eval_population": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finetune_config": {
+          "additionalProperties": false,
+          "properties": {
+            "backend": {
+              "default": "torch",
+              "type": "string"
+            },
+            "batch_size": {
+              "default": 32,
+              "type": "integer"
+            },
+            "checkpointing": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "every_n_epochs": {
+                  "default": 1,
+                  "type": "integer"
+                },
+                "load_best_on_fit_end": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "mode": {
+                  "default": "min",
+                  "type": "string"
+                },
+                "monitor": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "save_best": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_latest": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_optimizer_state": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_rng_state": {
+                  "default": true,
+                  "type": "boolean"
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "compile_model": {
+              "default": false,
+              "type": "boolean"
+            },
+            "deterministic": {
+              "default": false,
+              "type": "boolean"
+            },
+            "early_stopping": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "min_delta": {
+                  "default": 0.0,
+                  "type": "number"
+                },
+                "min_observations": {
+                  "default": 1,
+                  "type": "integer"
+                },
+                "mode": {
+                  "default": "min",
+                  "type": "string"
+                },
+                "monitor": {
+                  "type": "string"
+                },
+                "non_finite_policy": {
+                  "default": "error",
+                  "type": "string"
+                },
+                "patience": {
+                  "default": 5,
+                  "type": "integer"
+                },
+                "target_threshold": {
+                  "default": null,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "undefined_policy": {
+                  "default": "ignore",
+                  "type": "string"
+                },
+                "warmup_observations": {
+                  "default": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "monitor"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "eval_batch_size": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "gradient_accumulation_steps": {
+              "default": 1,
+              "type": "integer"
+            },
+            "gradient_clip_norm": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "gradient_clip_value": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "manual_optimization": {
+              "default": false,
+              "type": "boolean"
+            },
+            "max_epochs": {
+              "default": 10,
+              "type": "integer"
+            },
+            "max_steps": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "num_workers": {
+              "default": 0,
+              "type": "integer"
+            },
+            "optimizer": {
+              "additionalProperties": false,
+              "properties": {
+                "lr": {
+                  "default": 0.001,
+                  "type": "number"
+                },
+                "param_groups": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "params": {
+                  "type": "object"
+                },
+                "type": {
+                  "default": "adamw",
+                  "type": "string"
+                },
+                "weight_decay": {
+                  "default": 0.0,
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "pin_memory": {
+              "default": false,
+              "type": "boolean"
+            },
+            "precision": {
+              "default": "32-true",
+              "type": "string"
+            },
+            "scheduler": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "interval": {
+                  "default": "epoch",
+                  "type": "string"
+                },
+                "monitor": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "params": {
+                  "type": "object"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "warmup_steps": {
+                  "default": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "seed": {
+              "default": 0,
+              "type": "integer"
+            },
+            "val_check_interval_epochs": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "finetune_metrics": {},
+        "finetune_model_factory": {},
+        "finetune_objective": {},
+        "finetune_population": {
+          "default": "train",
+          "type": "string"
+        },
+        "freeze_policy": {
+          "additionalProperties": false,
+          "default": null,
+          "properties": {
+            "freeze_batchnorm_stats": {
+              "default": true,
+              "type": "boolean"
+            },
+            "patterns": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "set_eval_mode": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "pretrain_config": {
+          "additionalProperties": false,
+          "properties": {
+            "backend": {
+              "default": "torch",
+              "type": "string"
+            },
+            "batch_size": {
+              "default": 32,
+              "type": "integer"
+            },
+            "checkpointing": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "every_n_epochs": {
+                  "default": 1,
+                  "type": "integer"
+                },
+                "load_best_on_fit_end": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "mode": {
+                  "default": "min",
+                  "type": "string"
+                },
+                "monitor": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "save_best": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_latest": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_optimizer_state": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "save_rng_state": {
+                  "default": true,
+                  "type": "boolean"
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "compile_model": {
+              "default": false,
+              "type": "boolean"
+            },
+            "deterministic": {
+              "default": false,
+              "type": "boolean"
+            },
+            "early_stopping": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "min_delta": {
+                  "default": 0.0,
+                  "type": "number"
+                },
+                "min_observations": {
+                  "default": 1,
+                  "type": "integer"
+                },
+                "mode": {
+                  "default": "min",
+                  "type": "string"
+                },
+                "monitor": {
+                  "type": "string"
+                },
+                "non_finite_policy": {
+                  "default": "error",
+                  "type": "string"
+                },
+                "patience": {
+                  "default": 5,
+                  "type": "integer"
+                },
+                "target_threshold": {
+                  "default": null,
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "undefined_policy": {
+                  "default": "ignore",
+                  "type": "string"
+                },
+                "warmup_observations": {
+                  "default": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "monitor"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "eval_batch_size": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "gradient_accumulation_steps": {
+              "default": 1,
+              "type": "integer"
+            },
+            "gradient_clip_norm": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "gradient_clip_value": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "manual_optimization": {
+              "default": false,
+              "type": "boolean"
+            },
+            "max_epochs": {
+              "default": 10,
+              "type": "integer"
+            },
+            "max_steps": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "num_workers": {
+              "default": 0,
+              "type": "integer"
+            },
+            "optimizer": {
+              "additionalProperties": false,
+              "properties": {
+                "lr": {
+                  "default": 0.001,
+                  "type": "number"
+                },
+                "param_groups": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "params": {
+                  "type": "object"
+                },
+                "type": {
+                  "default": "adamw",
+                  "type": "string"
+                },
+                "weight_decay": {
+                  "default": 0.0,
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "pin_memory": {
+              "default": false,
+              "type": "boolean"
+            },
+            "precision": {
+              "default": "32-true",
+              "type": "string"
+            },
+            "scheduler": {
+              "additionalProperties": false,
+              "default": null,
+              "properties": {
+                "interval": {
+                  "default": "epoch",
+                  "type": "string"
+                },
+                "monitor": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "params": {
+                  "type": "object"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "warmup_steps": {
+                  "default": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "seed": {
+              "default": 0,
+              "type": "integer"
+            },
+            "val_check_interval_epochs": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "pretrain_model_factory": {},
+        "pretrain_objective": {},
+        "pretrain_population": {
+          "default": "train",
+          "type": "string"
+        },
+        "procedure_id": {
+          "default": "pretrain_finetune",
+          "type": "string"
+        },
+        "transfer_adapter": {
+          "default": null
+        },
+        "transfer_exclude": {},
+        "transfer_include": {},
+        "transfer_remap": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "pretrain_model_factory",
+        "pretrain_objective",
+        "pretrain_config",
+        "finetune_model_factory",
+        "finetune_objective",
+        "finetune_config"
+      ],
+      "type": "object"
+    }
+  }
+}

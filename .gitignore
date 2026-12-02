@@ -1,0 +1,98 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Tool & test caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+
+# Coverage reports
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build, distribution & packaging metadata
+build/
+dist/
+wheels/
+sdist/
+*.egg-info/
+*.egg
+*.whl
+*.tar.gz
+pip-wheel-metadata/
+
+# Local model artifacts, checkpoints & weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.skops
+*.onnx
+*.bin
+checkpoints/
+artifacts/
+
+# Local data, logs, temporary files & archives
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+*.zip
+logs/
+tmp/
+datasets/
+data_cache/
+benchmark_results/
+lightning_logs/
+
+# Environment variables, credentials & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+credentials*.json
+
+# IDE & editor settings
+.vscode/
+.idea/
+*.code-workspace
+.sublime-*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Generated training diagnostics
+catboost_info/
+*.tfevents*
+tensorboard/
+
+# Local agent execution histories & scratch workspaces (keep .agents/skills/ version-controlled)
+.agents/scratch/
+.agents/logs/
+.agents/tmp/
+.gemini/
+.codex/
